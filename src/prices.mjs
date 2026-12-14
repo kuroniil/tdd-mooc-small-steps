@@ -84,15 +84,15 @@ function createApp(database) {
     return date.getUTCDay() === 1;
   }
 
-  function isHoliday(date2) {
+  function isHoliday(date) {
     const holidays = database.getHolidays();
     for (let row of holidays) {
       let holiday = new Date(row.holiday);
       if (
-        date2 &&
-        date2.year === holiday.getFullYear() &&
-        date2.month - 1 === holiday.getMonth() &&
-        date2.day === holiday.getDate()
+        date &&
+        date.year === holiday.getFullYear() &&
+        date.month - 1 === holiday.getMonth() &&
+        date.day === holiday.getDate()
       ) {
         return true;
       }
